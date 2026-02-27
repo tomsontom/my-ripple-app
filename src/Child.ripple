@@ -1,0 +1,10 @@
+import { effect } from 'ripple';
+
+export component Child() {
+	effect(() => {
+		return () => {
+			console.log('Child component cleanup');
+		};
+	});
+	<div>{'Hello World'}</div>
+}

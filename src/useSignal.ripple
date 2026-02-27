@@ -1,0 +1,36 @@
+import { Signal } from '@preact/signals';
+import { effect, track } from 'ripple';
+
+export function useSignal<T>(value: Signal<T>) {
+	const initial = value.value;
+	let signalUpdate = false;
+
+	let trackedValue = track(initial, (cur) => cur, (next, prev) => {
+		if (!signalUpdate) {
+			value.value = next;
+		}
+
+		return next;
+	});
+
+	const subscription = value.subscribe((newValue) => {
+		if (signalUpdate) {
+			// we are the source of the change and should not update the signal
+			return;
+		}
+
+		try {
+			signalUpdate = true;
+			@trackedValue = newValue;
+		} finally {
+			signalUpdate = false;
+		}
+	});
+
+	effect(() => {
+		// Cleanup
+		return subscription;
+	});
+
+	return trackedValue;
+}
