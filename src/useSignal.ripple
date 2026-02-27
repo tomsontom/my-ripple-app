@@ -17,6 +17,7 @@ export function useSignal<T>(value: Signal<T>) {
 	const subscription = value.subscribe((newValue) => {
 		if (signalUpdate) {
 			// we are the source of the change and should not update the signal
+			// but should there be a sync back from the tracked value at all?
 			return;
 		}
 
