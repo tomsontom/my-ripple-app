@@ -1,4 +1,4 @@
-import { MyAppVM } from './MyAppVM';
+import { MyAppVM } from './AppVM';
 
 import { useSignal } from './useSignal.ripple';
 

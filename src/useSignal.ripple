@@ -6,6 +6,7 @@ export function useSignal<T>(value: Signal<T>) {
 	let signalUpdate = false;
 
 	let trackedValue = track(initial, (cur) => cur, (next, prev) => {
+		// Is it a good idea to sync back the value?
 		if (!signalUpdate) {
 			value.value = next;
 		}
